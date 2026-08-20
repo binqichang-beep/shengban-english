@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#f5f2eb" />
+  <meta name="description" content="每天十分钟，听、读、说英语。" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="styles.css" />
+  <title>声伴 · 每日英语</title>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="声伴首页">
+        <span class="brand-mark">声</span>
+        <span>声伴</span>
+      </a>
+      <button class="streak" id="streakButton" aria-label="连续学习天数">
+        <span>✦</span><strong id="streakCount">0</strong> 天
+      </button>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="eyebrow" id="todayLabel">TODAY · DAY 1</div>
+        <h1>早上好，<br /><em>开口说英语吧。</em></h1>
+        <p>每天十分钟，让表达慢慢成为本能。</p>
+        <div class="goal-switch" id="goalSwitch" aria-label="学习目标">
+          <button class="active" data-track="ielts">雅思 6 分</button>
+          <button data-track="daily">生活口语</button>
+          <button data-track="business">电缆实务</button>
+        </div>
+        <div class="week" id="weekStrip" aria-label="本周学习进度"></div>
+      </section>
+
+      <section class="lesson-card" aria-labelledby="lessonTitle">
+        <div class="lesson-meta">
+          <span class="level" id="difficultyBadge">基础 · A2</span>
+          <span id="lessonProgress">1 / 5</span>
+        </div>
+        <div class="topic">TODAY'S PHRASE</div>
+        <h2 id="lessonTitle">Small talk</h2>
+
+        <div class="prompt-box" id="promptBox">
+          <span id="promptLabel">IELTS SPEAKING · PART 1</span>
+          <p id="promptText"></p>
+          <small id="answerTarget">目标：回答 3–4 句，包含理由和例子</small>
+        </div>
+
+        <div class="phrase-panel">
+          <button class="sound-button" id="speakButton" aria-label="播放英文">
+            <span class="sound-icon">▶</span>
+          </button>
+          <div class="phrase-copy">
+            <p class="english" id="englishText"></p>
+            <p class="phonetic" id="phoneticText"></p>
+            <p class="translation" id="translationText"></p>
+          </div>
+        </div>
+        <div class="listening-tools">
+          <button id="slowSpeakButton">0.75× 慢速</button>
+          <button id="normalSpeakButton">1× 正常</button>
+          <button id="listenQuizButton">听力挑战</button>
+        </div>
+
+        <div class="tip" id="tipText"></div>
+
+        <div class="practice">
+          <p class="practice-label">轮到你了</p>
+          <p class="practice-hint" id="practiceHint">按住按钮跟读，松开后查看识别结果</p>
+          <button class="record-button" id="recordButton" aria-label="按住跟读">
+            <span class="mic">●</span>
+            <span id="recordLabel">按住跟读</span>
+          </button>
+          <div class="result hidden" id="speechResult" aria-live="polite">
+            <span class="result-icon">✓</span>
+            <div><strong id="scoreText"></strong><p id="heardText"></p></div>
+          </div>
+          <div class="correction hidden" id="correctionBox">
+            <strong>纠错建议</strong>
+            <p id="correctionText"></p>
+          </div>
+          <div class="rubric" id="rubric">
+            <span>流利度</span><i></i><span>词汇</span><i></i><span>语法</span><i></i><span>发音</span>
+          </div>
+        </div>
+
+        <div class="lesson-actions">
+          <button class="ghost-button" id="prevButton">上一句</button>
+          <button class="next-button" id="nextButton">下一题 <span>→</span></button>
+        </div>
+      </section>
+
+      <section class="word-bank">
+        <div>
+          <span class="section-kicker">WORD OF THE DAY</span>
+          <h3 id="wordText">effortless</h3>
+          <p id="wordMeaning">adj. 不费力的，轻松自如的</p>
+        </div>
+        <button id="wordSpeakButton" class="mini-sound" aria-label="朗读单词">♪</button>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="主导航">
+      <button class="nav-item active"><span>⌂</span>今日</button>
+      <button class="nav-item" id="bookButton"><span>▤</span>词句</button>
+      <button class="nav-item" id="progressButton"><span>◔</span>进度</button>
+    </nav>
+  </div>
+
+  <dialog id="statsDialog">
+    <button class="close-dialog" id="closeDialog" aria-label="关闭">×</button>
+    <span class="section-kicker">YOUR PROGRESS</span>
+    <h2>学习正在发生</h2>
+    <div class="stat-grid">
+      <div><strong id="statDays">0</strong><span>学习天数</span></div>
+      <div><strong id="statPractices">0</strong><span>跟读次数</span></div>
+      <div><strong id="statSentences">0</strong><span>完成句子</span></div>
+    </div>
+    <p class="dialog-note">不用追求完美。每天开口一次，就是很好的进步。</p>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>

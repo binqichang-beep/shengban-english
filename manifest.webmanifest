@@ -1,0 +1,10 @@
+{
+  "name": "声伴 · 每日英语",
+  "short_name": "声伴",
+  "description": "每天十分钟，听、读、说英语。",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f5f2eb",
+  "theme_color": "#174f3d",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}
